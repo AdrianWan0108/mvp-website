@@ -7,7 +7,7 @@ import { RsvpLink, RSVP_SECTION_ID } from "../components/anniversary/rsvp-link";
 import { RsvpStickyBar } from "../components/anniversary/rsvp-sticky-bar";
 import { Container } from "../components/container";
 import { CtaButton } from "../components/cta-button";
-import { anniversary, anniversaryIsActive, clinics } from "../lib/anniversary";
+import { anniversary, anniversaryEventsActive, anniversaryIsActive, clinics } from "../lib/anniversary";
 import { cn } from "../lib/cn";
 import { photos, type Photo } from "../lib/images";
 import { site } from "../lib/site";
@@ -93,14 +93,19 @@ export default function AnniversaryPage() {
           <div>
             <h1 className="text-5xl leading-none sm:text-6xl lg:text-7xl">Anniversary <span className="inline-block">Rehab Week</span></h1>
             <p className="mt-3 font-serif text-2xl tracking-[0.04em] text-brand-600 sm:text-3xl">{anniversary.dates}</p>
+            {anniversaryIsActive && !anniversaryEventsActive && (
+              <p className="mt-3 text-lg font-semibold tracking-[0.15em] uppercase text-brand-700">{anniversary.offersExtended.label}</p>
+            )}
           </div>
           <div>
             <p className={body}>{description}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-              {anniversaryIsActive && (
+              {anniversaryEventsActive ? (
                 <span data-rsvp-anchor>
                   <CtaButton href={`#${RSVP_SECTION_ID}`} square size="lg">RSVP for a talk</CtaButton>
                 </span>
+              ) : anniversaryIsActive && (
+                <CtaButton href="#offers" square size="lg">See the anniversary offers</CtaButton>
               )}
               <a href="#schedule" className={cn(link, "inline-flex min-h-11 items-center")}>See the schedule</a>
             </div>
@@ -154,7 +159,7 @@ export default function AnniversaryPage() {
                         <p className={`mt-1 ${eyebrow}`}>{day.summary}</p>
                         <p className={`mt-3 ${body}`}>{day.description}</p>
                         {day.speaker && <p className={`mt-3 ${body}`}>{day.speaker.bio}</p>}
-                        {!day.speaker && anniversaryIsActive && (
+                        {!day.speaker && anniversaryEventsActive && (
                           <p className="mt-3 font-medium">Drop in, no RSVP needed.</p>
                         )}
                       </div>
@@ -176,7 +181,7 @@ export default function AnniversaryPage() {
                             </span>
                             <span className="sr-only">, profile on {clinics[day.speaker.clinic].name} site (opens in a new tab)</span>
                           </a>
-                          {anniversaryIsActive && (
+                          {anniversaryEventsActive && (
                             <RsvpLink talk={day.date} className={cn(link, "mt-1 inline-block py-2.5")}>
                               Reserve a FREE spot <span aria-hidden>→</span>
                             </RsvpLink>
@@ -192,7 +197,7 @@ export default function AnniversaryPage() {
         </Container>
       </section>
 
-      {anniversaryIsActive && (
+      {anniversaryEventsActive && (
         // Shares the RSVP section's tint, so the two read as one block.
         <section id="prize-draw" aria-labelledby="prize-draw-title" className="bg-brand-50 pt-14 pb-8 sm:pt-20 sm:pb-12">
           <Container>
@@ -243,7 +248,7 @@ export default function AnniversaryPage() {
         </section>
       )}
 
-      {anniversaryIsActive && (
+      {anniversaryEventsActive && (
         <section id={RSVP_SECTION_ID} data-rsvp-anchor aria-labelledby="rsvp-title" className={cn(section, "bg-brand-50")}>
           <Container>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
@@ -330,7 +335,7 @@ export default function AnniversaryPage() {
         </section>
       )}
 
-      {anniversaryIsActive && <RsvpStickyBar label={`Free talks · ${anniversary.shortDates}`} />}
+      {anniversaryEventsActive && <RsvpStickyBar label={`Free talks · ${anniversary.shortDates}`} />}
     </div>
   );
 }

@@ -383,7 +383,7 @@ function PrivateCard({
 }
 
 const sharedNotes: Record<PricingScope, string> = {
-  anniversary: anniversaryIsActive ? `Available ${anniversary.dates}.` : "",
+  anniversary: anniversaryIsActive ? `Available ${anniversary.offersDates}.` : "",
   "new-here":
     "Introductory offers are for new clients and may be purchased once per person.",
   "group-packs": `Savings are calculated against the current ${formatPrice(dropInPrice)} Group Reformer drop-in rate.`,

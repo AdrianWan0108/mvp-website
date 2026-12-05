@@ -64,10 +64,18 @@ type ProgrammeWeek = { label: string; dates: string; days: ProgrammeDay[] };
 type AnniversaryCampaign = {
   id: string;
   status: "active" | "ended";
+  /** "ended" once the talks and open houses are over while the offers run on.
+   *  Hides the RSVP, prize draw and other event prompts; the offers stay live. */
+  eventsStatus: "upcoming" | "ended";
   href: string;
   name: string;
+  /** Event dates: the talks and open houses. */
   dates: string;
   shortDates: string;
+  /** When the offers run, which can be longer than the events. */
+  offersDates: string;
+  /** Shown in place of the event dates once the events have ended. */
+  offersExtended: { label: string; shortLabel: string };
   startDate: string;
   endDate: string;
   timezone: string;
@@ -108,18 +116,21 @@ type AnniversaryCampaign = {
 export const anniversary: AnniversaryCampaign = {
   id: "anniversary-rehab-week-2026",
   status: "active",
+  eventsStatus: "ended",
   href: "/anniversary",
   name: "MVP Anniversary Rehab Week",
   dates: "November 23 – December 4, 2026",
   shortDates: "Nov 23 – Dec 4",
+  offersDates: "November 23 – December 11, 2026",
+  offersExtended: { label: "Offers extended to December 11", shortLabel: "Offers extended to Dec 11" },
   startDate: "2026-11-23",
-  endDate: "2026-12-04",
+  endDate: "2026-12-11",
   timezone: "America/Toronto",
   tagline: "Free physio talks. Movement with Gary. Two weeks together.",
   introduction:
-    "We’re celebrating our anniversary with two weeks of free talks from local physiotherapists, each followed by a short movement session with MVP founder Gary, plus two open houses at our Markham studio. Come for one day or all seven. There are free goodie bags while supplies last (one per guest), an Anniversary Prize Draw, and special package offers too.",
+    "Thank you to everyone who joined our anniversary talks and open houses. Our anniversary offers are extended one more week, to December 11: three Reformer group classes for $89 for first-time clients, free bonus classes when you buy a class pack, and a free private session when you bring a friend. Look back at the programme below.",
   homepageIntroduction:
-    "It’s our anniversary and we want to celebrate with you! Join us for two weeks of free talks from local physiotherapists on low back pain, osteoporosis, pelvic floor health, persistent pain and arthritis, and scoliosis and posture, each followed by a short movement session with MVP founder Gary. Drop in to an Open House for a posture and strength check, and join us on December 4 for the Anniversary Prize Draw. There are special anniversary offers too, and free goodie bags while supplies last. Come for one day or all seven. We can’t wait to see you!",
+    "Thank you for celebrating our anniversary with us! We loved seeing you at the physio talks, open houses and prize draw. Our anniversary offers are extended one more week, until December 11: three Reformer group classes for $89 for first-time clients, up to 4 free classes when you buy a class pack, and a free private session when you bring a friend who buys 10 classes or more.",
   movementNote: "Every talk is followed by a short movement session with MVP founder Gary.",
   highlights: ["Physio Talks", "Open Houses", "Special Offers"],
   programme: [
@@ -223,7 +234,7 @@ export const anniversary: AnniversaryCampaign = {
         "Bring a friend who buys a package of 10 classes or more, and you receive one free private session. Speak with our front desk to arrange this offer in person.",
     },
   ],
-  offersNote: "Anniversary offers are available November 23 – December 4, 2026. Buy class packs online or at the studio. The bring-a-friend offer is handled in person at our front desk.",
+  offersNote: "Anniversary offers are extended to December 11, 2026. Buy class packs online or at the studio. The bring-a-friend offer is handled in person at our front desk.",
   prizeDraw: {
     title: "Anniversary Prize Draw",
     description:
@@ -245,7 +256,7 @@ export const anniversary: AnniversaryCampaign = {
   rsvp: { maxPerTalk: 10 },
   recap: {
     title: "Thank you for celebrating with us.",
-    description: "Anniversary Rehab Week has ended. Here’s a look back at the programme and offers from November 23 to December 4, 2026.",
+    description: "Anniversary Rehab Week has ended. Here’s a look back at the programme (November 23 – December 4) and the offers, which ran until December 11, 2026.",
   },
   images: {
     homepage: photos.groupClass,
@@ -262,3 +273,5 @@ export const anniversary: AnniversaryCampaign = {
 };
 
 export const anniversaryIsActive = anniversary.status === "active";
+/** The talks and open houses are still to come: RSVP and prize-draw prompts show. */
+export const anniversaryEventsActive = anniversaryIsActive && anniversary.eventsStatus !== "ended";
