@@ -36,8 +36,14 @@ type TabEntry = {
 
 type MotionDirection = "forward" | "backward" | null;
 
+/** The anniversary tab exists only while the campaign runs; old
+ *  #pricing-anniversary links then fall back to "new-here". */
+const visibleSections = pricingSections.filter(
+  (section) => section.id !== "anniversary" || anniversaryIsActive,
+);
+
 const tabs: TabEntry[] = [
-  ...pricingSections.map((section) => ({
+  ...visibleSections.map((section) => ({
     scope: section.id as PricingScope,
     label: section.heading,
   })),
@@ -433,21 +439,6 @@ function PublicSectionPanel({ section }: { section: PricingSection }) {
       ? Math.max(...options.map((option) => option.price))
       : undefined;
 
-  if (section.id === "anniversary" && !anniversaryIsActive) {
-    return (
-      <>
-        <CategoryHeader
-          scope={section.id}
-          heading={section.heading}
-          description="These anniversary offers have ended. Explore our current group class packs."
-        />
-        <a href="#pricing-group-packs" className={cn("mt-6 inline-block font-semibold text-brand-900 underline underline-offset-4", focusRing)}>
-          View current class packs
-        </a>
-      </>
-    );
-  }
-
   if (section.id === "new-here") {
     return (
       <>
@@ -677,7 +668,7 @@ export function PricingTabs() {
 
   const panelEntries = useMemo(
     () => [
-      ...pricingSections.map((section) => ({
+      ...visibleSections.map((section) => ({
         scope: section.id as PricingScope,
         content: <PublicSectionPanel section={section} />,
       })),

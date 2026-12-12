@@ -115,7 +115,7 @@ type AnniversaryCampaign = {
  */
 export const anniversary: AnniversaryCampaign = {
   id: "anniversary-rehab-week-2026",
-  status: "active",
+  status: "ended",
   eventsStatus: "ended",
   href: "/anniversary",
   name: "MVP Anniversary Rehab Week",
