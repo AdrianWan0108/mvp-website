@@ -1,4 +1,5 @@
 import { monSheongWorkshop } from "./mon-sheong-55-pilates-workshop";
+import { pilatesAfterInjury } from "./pilates-after-injury-markham";
 import type { BlogPost } from "./types";
 
 export type { BlogPost };
@@ -9,7 +10,7 @@ export type { BlogPost };
  * scripts/build-blog-photos.mjs. Order here doesn't matter; the list is
  * sorted newest first.
  */
-export const posts: BlogPost[] = [monSheongWorkshop].sort((a, b) =>
+export const posts: BlogPost[] = [monSheongWorkshop, pilatesAfterInjury].sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt),
 );
 

@@ -78,17 +78,31 @@ export default async function BlogPostPage({
       "@type": post.author.type,
       name: post.author.name,
       url: post.author.href ? new URL(post.author.href, site.url).href : site.url,
+      ...(post.author.role ? { jobTitle: post.author.role } : {}),
     },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}/blog/${post.slug}`,
   };
+
+  // Same pattern as /faq. The Body renders these same items with <Faq>.
+  const faqJsonLd = post.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }
+    : null;
 
   return (
     <article className="text-brand-950">
       {/* Deep-green masthead; the hero photo below is pulled up to straddle
           its bottom edge, the same seam treatment as the About pages. */}
       <header className="bg-brand-800 text-white">
-        <Container className="pb-24 pt-8 sm:pb-36 sm:pt-12 lg:pb-48">
+        <Container className={post.hideHero ? "pb-12 pt-8 sm:pb-16 sm:pt-12" : "pb-24 pt-8 sm:pb-36 sm:pt-12 lg:pb-48"}>
           <div>
             <Link
               href="/blog"
@@ -104,7 +118,7 @@ export default async function BlogPostPage({
             <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-brand-200 sm:mt-8">
               {post.category}
             </p>
-            <h1 className="mt-3 text-balance text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-3 text-balance text-4xl leading-[0.98] sm:text-6xl sm:leading-[0.95] lg:text-7xl">
               {post.title}
             </h1>
             <p className="mt-5 max-w-[52rem] text-lg leading-relaxed text-white/85 sm:text-xl">
@@ -120,6 +134,7 @@ export default async function BlogPostPage({
                 ) : (
                   <span className="font-semibold text-white">{post.author.name}</span>
                 )}
+                {post.author.role && <>, {post.author.role}</>}
               </span>
               <span aria-hidden>·</span>
               <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
@@ -130,7 +145,7 @@ export default async function BlogPostPage({
         </Container>
       </header>
 
-      <Container>
+      {!post.hideHero && <Container>
         <div className="relative -mt-16 bg-brand-50 sm:-mt-28 lg:-mt-40">
           <Image
             src={post.hero.src}
@@ -142,7 +157,7 @@ export default async function BlogPostPage({
             className="h-auto w-full"
           />
         </div>
-      </Container>
+      </Container>}
 
       <Container className="pb-16 pt-10 sm:pb-24 sm:pt-14">
         <Body />
@@ -168,6 +183,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
     </article>
   );
 }

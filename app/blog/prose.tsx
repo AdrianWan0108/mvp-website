@@ -65,18 +65,23 @@ export function Section({
   );
 }
 
-/** One photo. `wide` breaks out of the text column on large screens. */
+/**
+ * One photo. `wide` breaks out of the text column on large screens; `narrow`
+ * keeps a lone portrait from filling a whole screen height.
+ */
 export function Figure({
   photo,
   caption,
   wide = false,
+  narrow = false,
 }: {
   photo: BlogPhoto;
   caption?: ReactNode;
   wide?: boolean;
+  narrow?: boolean;
 }) {
   return (
-    <figure className={cn("mx-auto mt-8 w-full sm:mt-10", !wide && "max-w-[52rem]")}>
+    <figure className={cn("mx-auto mt-8 w-full sm:mt-10", narrow ? "max-w-[30rem]" : !wide && "max-w-[52rem]")}>
       <Image
           src={photo.src}
           alt={photo.alt}
@@ -84,11 +89,96 @@ export function Figure({
           height={photo.height}
           sizes={wide
             ? "(min-width: 1280px) 76rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
-            : "(min-width: 896px) 52rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"}
+            : narrow
+              ? "(min-width: 640px) 30rem, calc(100vw - 2.5rem)"
+              : "(min-width: 896px) 52rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"}
           className="h-auto w-full"
       />
       {caption && <Caption>{caption}</Caption>}
     </figure>
+  );
+}
+
+/** A bulleted list in the text column. Pass <li> children. */
+export function List({ children }: { children: ReactNode }) {
+  return (
+    <ul className={cn(column, "mt-6 list-disc space-y-3 pl-6 text-lg leading-relaxed text-brand-950 marker:text-brand-500")}>
+      {children}
+    </ul>
+  );
+}
+
+/** A set-apart note, e.g. a safety reminder. Lead with a bold phrase. */
+export function Callout({ children }: { children: ReactNode }) {
+  return (
+    <aside className={cn(column, "mt-8 border-l-4 border-brand-500 bg-brand-50 px-6 py-5 text-lg leading-relaxed text-brand-950 sm:px-8")}>
+      {children}
+    </aside>
+  );
+}
+
+/** A simple data table. The first column labels each row. */
+export function Table({
+  caption,
+  head,
+  rows,
+}: {
+  caption: string;
+  head: string[];
+  rows: ReactNode[][];
+}) {
+  return (
+    <div className={cn(column, "mt-8 overflow-x-auto")}>
+      <table className="w-full border-collapse text-left text-base leading-relaxed text-brand-950 sm:text-lg">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b-2 border-brand-800">
+            {head.map((cell) => (
+              <th key={cell} scope="col" className="py-3 pr-4 text-sm font-semibold uppercase tracking-[0.14em] text-brand-800">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([first, ...rest], index) => (
+            <tr key={index} className="border-b border-brand-200 align-top">
+              <th scope="row" className="py-3 pr-4 font-medium">{first}</th>
+              {rest.map((cell, cellIndex) => (
+                <td key={cellIndex} className="py-3 pr-4">{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export type FaqItem = { q: string; a: string };
+
+/**
+ * Questions and answers. Render it from the post's `faqs` so the visible text
+ * always matches the FAQPage structured data the post page emits.
+ */
+export function Faq({ items }: { items: FaqItem[] }) {
+  return (
+    <div className={cn(column, "mt-6 divide-y divide-brand-200")}>
+      {items.map((item) => (
+        <div key={item.q} className="py-6">
+          {/* Body face, as on /faq: the display face is too compressed for
+              full-sentence questions. Inline style because the global
+              heading rule outranks utility classes. */}
+          <h3
+            className="text-xl font-bold leading-snug text-brand-900 sm:text-2xl"
+            style={{ fontFamily: "var(--font-body)", letterSpacing: "normal" }}
+          >
+            {item.q}
+          </h3>
+          <p className="mt-2 text-lg leading-relaxed text-brand-950">{item.a}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -168,6 +258,69 @@ export function FigureCollage({
         ))}
       </div>
       <Caption>{caption}</Caption>
+    </figure>
+  );
+}
+
+/**
+ * A collage of mixed landscape and portrait photos. Each inner array is one
+ * row; columns are sized by aspect ratio so a row shares one height and
+ * nothing is cropped.
+ *
+ * Three across is too small on a phone, so below `sm` either pass
+ * `mobileRows` (a different arrangement of the same photos) or set
+ * `mobile="swipe"` to turn each row into a strip the reader swipes through.
+ */
+export function FigureRows({
+  rows,
+  mobileRows,
+  mobile = "rows",
+  caption,
+}: {
+  rows: BlogPhoto[][];
+  mobileRows?: BlogPhoto[][];
+  mobile?: "rows" | "swipe";
+  caption?: ReactNode;
+}) {
+  const swipe = mobile === "swipe" && !mobileRows;
+  const grid = (set: BlogPhoto[][], className: string) => (
+    <div className={cn("gap-2 sm:gap-3", className)}>
+      {set.map((row) => (
+        <div
+          key={row[0].src}
+          className={cn(
+            "items-start gap-2 sm:gap-3",
+            swipe ? "flex snap-x snap-mandatory overflow-x-auto sm:grid sm:overflow-visible" : "grid",
+          )}
+          style={{
+            gridTemplateColumns: row.map((photo) => `minmax(0, ${photo.width / photo.height}fr)`).join(" "),
+          }}
+        >
+          {row.map((photo) => (
+            <Image key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              sizes={row.length > 2
+                ? "(min-width: 1024px) 21rem, (min-width: 640px) 33vw, 72vw"
+                : "(min-width: 1024px) 44rem, 70vw"}
+              className={cn("h-auto", swipe ? "w-[72%] shrink-0 snap-start sm:w-full" : "w-full")}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <figure className="mx-auto my-10 w-full max-w-[64rem] sm:my-14">
+      {mobileRows ? (
+        <>
+          {grid(mobileRows, "grid sm:hidden")}
+          {grid(rows, "hidden sm:grid")}
+        </>
+      ) : grid(rows, "grid")}
+      {caption && <Caption>{caption}</Caption>}
     </figure>
   );
 }

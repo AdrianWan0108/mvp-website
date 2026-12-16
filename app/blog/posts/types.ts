@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Photo } from "@/app/lib/images";
+import type { FaqItem } from "../prose";
 
 /** Intrinsic dimensions preserve the photographer's supplied composition. */
 export type BlogPhoto = Photo & { width: number; height: number };
@@ -22,12 +23,24 @@ export type BlogPost = {
   publishedAt: string;
   /** ISO date of the last meaningful edit, if any. */
   updatedAt?: string;
-  author: { type: "Person" | "Organization"; name: string; href?: string };
+  author: {
+    type: "Person" | "Organization";
+    name: string;
+    href?: string;
+    /** Shown after the name in the byline, e.g. "Founder & Polestar Pilates Educator". */
+    role?: string;
+  };
   /** Whole minutes; shown next to the date. */
   readingMinutes: number;
   /** Hero photo, also used on the index card. */
   hero: BlogPhoto;
+  /** Leave the hero photo off the post page itself. It still appears on the
+   *  blog index card, the home page and link previews. */
+  hideHero?: boolean;
   /** 1200x630 JPEG for link previews. */
   socialImage: string;
+  /** Q&As the Body shows with <Faq>. The post page also emits them as
+   *  FAQPage structured data, so the text must match what's on the page. */
+  faqs?: FaqItem[];
   Body: ComponentType;
 };
