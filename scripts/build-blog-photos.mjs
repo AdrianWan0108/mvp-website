@@ -52,7 +52,6 @@ const POSTS = [
   {
     slug: "pilates-after-injury-markham",
     photos: [
-      { from: "01-", to: "pilates-instructor-cueing-reformer-markham.webp" },
       // Cropped from public/assets/team/team-under-polestar-sign.webp to 4:5,
       // starting below the wall sign so no Polestar logo shows.
       { from: "09-", to: "mvp-instructors-markham-studio.webp" },
@@ -64,8 +63,14 @@ const POSTS = [
       { from: "15-", to: "instructor-guiding-gyrotonic-session.webp" },
       { from: "16-", to: "hands-on-cue-wunda-chair.webp" },
     ],
-    // The 3:2 hero fills the card; anchor to the top so Gary's head stays in.
-    social: { from: "01-", fit: "cover", position: "top" },
+    // The hero is a shared site photo (the /education hero), not one of this
+    // post's originals, so the card is cut from it by `path` (from the project
+    // root) instead of `from`. Anchor to the top so Gary's head stays in.
+    social: {
+      path: "public/assets/teaching/group-class-gary.webp",
+      fit: "cover",
+      position: "top",
+    },
   },
 ];
 
@@ -102,7 +107,7 @@ for (const post of POSTS) {
   }
 
   const socialOut = path.join(outDir, "social.jpg");
-  const info = await sharp(source(post.social.from))
+  const info = await sharp(post.social.path ?? source(post.social.from))
     .rotate()
     .resize(1200, 630, {
       fit: post.social.fit ?? "contain",

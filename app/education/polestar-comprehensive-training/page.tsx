@@ -3,19 +3,28 @@ import Image from "next/image";
 import { Container } from "../../components/container";
 import { SectionHeading } from "../../components/section-heading";
 import { CtaButton } from "../../components/cta-button";
-import { Card } from "../../components/card";
 import { photos } from "@/app/lib/images";
-import { links } from "@/app/lib/links";
 import { site } from "@/app/lib/site";
 
 export const metadata: Metadata = {
-  title: "Polestar Comprehensive Teacher Training 2026",
+  title: "Polestar Comprehensive Pilates Teacher Training",
   description:
-    "Canada's first-ever Polestar Comprehensive Pilates Teacher Training, hosted at Motion Vitality Pilates in Markham/Toronto, September 2026 – July 2027. 450 hours across the full Pilates apparatus. Registration open now.",
+    "Canada's first-ever Polestar Comprehensive Pilates Teacher Training, hosted at Motion Vitality Pilates in Markham/Toronto. 450 hours across mat and the full Pilates apparatus. Our inaugural 2026–27 cohort is in session — join the interest list for the next cohort.",
 };
 
+/**
+ * The inaugural cohort (Sep 2026 – Jul 2027) is already under way, so the
+ * page invites people onto an interest list instead of registering. When the
+ * next cohort's dates and tuition are announced, restore the dated schedule,
+ * pricing cards, the Polestar registration link (links.polestarRegister),
+ * and the course dates/offer in the structured data below.
+ */
+const interestListHref = `mailto:${site.email}?subject=${encodeURIComponent(
+  "Polestar Teacher Training: next cohort interest list",
+)}`;
+
 const facts = [
-  { label: "Dates", value: "Sep 2026 – Jul 2027" },
+  { label: "Next cohort", value: "To be announced" },
   { label: "Training hours", value: "450 hours" },
   { label: "Exercises", value: "130+" },
   { label: "Format", value: "Mat + full apparatus" },
@@ -98,17 +107,12 @@ const educators = [
   },
 ];
 
-const scheduleInPerson = [
-  { module: "Principles of Movement", date: "Sep 19 – 20, 2026" },
-  { module: "Module 1", date: "Oct 17 – 18, 2026" },
-  { module: "Module 2", date: "Nov 14 – 15, 2026" },
-  { module: "Module 3", date: "Jan 9 – 10, 2027" },
-  { module: "Module 4 (Midterm)", date: "Feb 13 – 14, 2027" },
-  { module: "Module 5", date: "Mar 20 – 21, 2027" },
-  { module: "Module 6", date: "Apr 24 – 25, 2027" },
-  { module: "Module 7", date: "Jun 5 – 6, 2027" },
-  { module: "Final Written Exam", date: "Jul 10 – 12, 2027" },
-  { module: "Final In-Person Exam", date: "Jul 17, 2027" },
+// How the in-person year is structured, without cohort-specific dates.
+const inPersonStructure = [
+  { stage: "Principles of Movement", detail: "Opening weekend" },
+  { stage: "Modules 1 – 7", detail: "One weekend a month" },
+  { stage: "Midterm", detail: "At Module 4" },
+  { stage: "Final exams", detail: "Written + in-person" },
 ];
 
 const scheduleOnline = [
@@ -125,34 +129,9 @@ const requirements = [
   { label: "Practice Teaching", value: "100 hours" },
 ];
 
-type PricingOption = {
-  name: string;
-  headline: string;
-  detail: string;
-  note?: string;
-};
-
-const pricingOptions: PricingOption[] = [
-  {
-    name: "Option 1 — Full Payment",
-    headline: "$6,913.00 USD",
-    detail: "Paid in full at registration.",
-  },
-  {
-    name: "Option 2 — 6-Month Plan",
-    headline: "$7,262.73 total",
-    detail: "$1,866.51 down, followed by $899.42 for six months.",
-    note: "Includes a $350 processing fee.",
-  },
-  {
-    name: "Option 3 — 2-Payment Plan",
-    headline: "$7,263.00 total",
-    detail: "$800.00 down, followed by $3,231.50 for two payments.",
-    note: "Includes a $350 processing fee.",
-  },
-];
-
-// Course structured data for SEO rich results.
+// Course structured data. The course instance (dates, location) and offer
+// were removed once the inaugural cohort started — add them back with the
+// next cohort's dates and tuition.
 const courseJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -163,29 +142,6 @@ const courseJsonLd = {
     "@type": "Organization",
     name: "Polestar Pilates",
     sameAs: "https://polestarpilates.com",
-  },
-  hasCourseInstance: {
-    "@type": "CourseInstance",
-    courseMode: "onsite",
-    startDate: "2026-09-19",
-    endDate: "2027-07-17",
-    location: {
-      "@type": "Place",
-      name: site.name,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.address.locality,
-        addressRegion: site.address.region,
-        addressCountry: site.address.country,
-      },
-    },
-  },
-  offers: {
-    "@type": "Offer",
-    url: links.polestarRegister,
-    price: "6913",
-    priceCurrency: "USD",
-    availability: "https://schema.org/PreOrder",
   },
 };
 
@@ -217,20 +173,20 @@ export default function TeacherTrainingPage() {
         </div>
         <Container className="max-w-3xl pt-36 sm:pt-44 pb-0">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            New for September 2026
+            2026–27 cohort now in session
           </p>
           <h1 className="font-serif text-5xl font-semibold leading-tight sm:text-6xl">
             Become a certified Polestar Pilates teacher
           </h1>
           <p className="mt-6 text-xl leading-relaxed text-foreground/90">
-            Canada&rsquo;s first-ever Polestar Comprehensive Pilates Teacher Training —
-            hosted at Motion Vitality Pilates in Markham / Toronto, September 2026
-            through July 2027. Master the full method and earn an internationally
-            recognized certification.
+            Canada&rsquo;s first-ever Polestar Comprehensive Pilates Teacher Training
+            is hosted at Motion Vitality Pilates in Markham / Toronto. Our inaugural
+            cohort is under way. Join the interest list to be first to hear when
+            the next cohort opens.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <CtaButton href={links.polestarRegister} size="lg">
-              Register Now
+            <CtaButton href={interestListHref} size="lg">
+              Join the Interest List
             </CtaButton>
             <CtaButton href="/contact" size="lg" variant="outline">
               Request Information
@@ -480,8 +436,8 @@ export default function TeacherTrainingPage() {
       >
         <Container>
           <SectionHeading
-            eyebrow="Important dates"
-            title="Course schedule 2026 – 2027"
+            eyebrow="Program format"
+            title="How the year is structured"
           />
           <div className="mt-10 grid gap-12 lg:grid-cols-2">
             {/* In-person */}
@@ -490,28 +446,28 @@ export default function TeacherTrainingPage() {
                 In-person sessions
               </h3>
               <p className="mt-2 text-base text-muted-foreground">
-                Saturdays 9:00 AM – 4:30 PM · Sundays 9:00 AM – 1:30 PM
+                About ten months, September to July · Saturdays 9:00 AM – 4:30 PM
+                · Sundays 9:00 AM – 1:30 PM
               </p>
               <ul className="mt-6 divide-y divide-border border-y border-border">
-                {scheduleInPerson.map((row) => (
+                {inPersonStructure.map((row) => (
                   <li
-                    key={row.module}
+                    key={row.stage}
                     className="flex items-baseline justify-between gap-4 py-3"
                   >
                     <span className="text-base font-medium text-foreground/90">
-                      {row.module}
+                      {row.stage}
                     </span>
                     <span className="text-right text-base text-muted-foreground">
-                      {row.date}
+                      {row.detail}
                     </span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
-                <CtaButton href={links.polestarRegister} size="lg">
-                  Register Now
-                </CtaButton>
-              </div>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Dates for the next cohort will be shared when they&rsquo;re
+                announced.
+              </p>
             </div>
             {/* Online + Program requirements stacked in the right column */}
             <div className="space-y-12">
@@ -575,37 +531,15 @@ export default function TeacherTrainingPage() {
         className="bg-background text-foreground py-20 sm:py-24"
       >
         <Container>
-          <SectionHeading eyebrow="Tuition" title="Pricing & payment options" />
+          <SectionHeading eyebrow="Tuition" title="Tuition & payment plans" />
           <p className="mt-4 text-xl leading-relaxed text-muted-foreground">
-            Three ways to enroll. Installment plans make the program accessible
-            across the year.
-          </p>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {pricingOptions.map((opt) => (
-              <div
-                key={opt.name}
-                className="flex flex-col rounded-2xl border border-brand-200 bg-brand-100 p-6 shadow-sm"
-              >
-                <h3 className="font-serif text-2xl font-semibold">{opt.name}</h3>
-                <p className="mt-2 text-xl font-semibold text-primary">
-                  {opt.headline}
-                </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/90">
-                  {opt.detail}
-                </p>
-                {opt.note && (
-                  <p className="mt-3 text-sm text-muted-foreground">{opt.note}</p>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 text-base text-muted-foreground">
-            Pricing is shown in USD and set by Polestar. Confirm current figures on
-            the official registration page.
+            Tuition is set by Polestar and announced with each cohort, along with
+            payment-plan options. Join the interest list and we&rsquo;ll send
+            current figures as soon as they&rsquo;re available.
           </p>
 
-          {/* Ready to begin — moved up from the bottom section. Ink surface so
-             it stands out as the closing call-to-action on the white section. */}
+          {/* Closing call-to-action. Ink surface so it stands out on the white
+             section. */}
           <div
             data-theme="education"
             className="mt-10 rounded-2xl border border-border bg-background p-8 text-foreground shadow-xl sm:p-12"
@@ -613,17 +547,18 @@ export default function TeacherTrainingPage() {
             <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
               <div>
                 <h2 className="font-serif text-4xl font-semibold sm:text-5xl">
-                  Ready to begin your Polestar journey?
+                  Interested in the next cohort?
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                  Spaces in the inaugural Canadian cohort are limited. Register
-                  through Polestar, or reach out and we&rsquo;ll walk you through
+                  Our inaugural Canadian cohort is under way. Join the interest
+                  list to be first to hear about dates, tuition, and registration
+                  for the next one, or reach out and we&rsquo;ll walk you through
                   everything.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <CtaButton href={links.polestarRegister} size="lg">
-                  Register Now
+                <CtaButton href={interestListHref} size="lg">
+                  Join the Interest List
                 </CtaButton>
                 <CtaButton href="/contact" size="lg" variant="secondary">
                   Ask a Question

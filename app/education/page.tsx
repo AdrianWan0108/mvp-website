@@ -14,11 +14,11 @@ import { TimelineReveal } from "./timeline-reveal";
 export const metadata: Metadata = {
   title: "Pilates Teacher Training in Markham",
   description:
-    "Train to teach at Motion Vitality Pilates, the Markham/Toronto host site for Polestar Pilates education and the 2026 Comprehensive Teacher Training.",
+    "Train to teach at Motion Vitality Pilates, the Markham/Toronto host site for Polestar Pilates education and Canada's first Polestar Comprehensive Teacher Training.",
 };
 
 const programFacts = [
-  { label: "Dates", value: "Sep 2026 – Jul 2027" },
+  { label: "Next cohort", value: "To be announced" },
   { label: "Training hours", value: "450 hours" },
   { label: "Format", value: "Mat + full apparatus" },
   { label: "Certification", value: "Polestar (international)" },
@@ -102,7 +102,7 @@ export default function EducationPage() {
                 size="lg"
                 square
               >
-                Explore the 2026 Program
+                Explore the Program
               </CtaButton>
             </div>
           </ScrollReveal>
@@ -125,8 +125,8 @@ export default function EducationPage() {
                   <p className="mt-7 text-lg leading-relaxed text-brand-900/80 sm:text-xl">
                     Polestar&rsquo;s comprehensive pathway brings movement
                     principles, assessment, teaching practice, and the full
-                    Pilates apparatus together in one 450-hour program, hosted
-                    at MVP from September 2026 through July 2027.
+                    Pilates apparatus together in one 450-hour program hosted
+                    at MVP. Our inaugural cohort is now in session.
                   </p>
                 </div>
                 <div data-program-cta className="mt-9 flex flex-wrap gap-4">
@@ -630,7 +630,7 @@ export default function EducationPage() {
                 size="lg"
                 square
               >
-                Explore the 2026 Program
+                Explore the Program
               </CtaButton>
             </div>
           </ScrollReveal>

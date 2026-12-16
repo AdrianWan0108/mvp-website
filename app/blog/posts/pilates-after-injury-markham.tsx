@@ -18,10 +18,11 @@ const dir = "/assets/blog/pilates-after-injury-markham";
 
 // Intrinsic dimensions of the derivatives built by scripts/build-blog-photos.mjs.
 const photo = {
+  // Shared site photo (also the /education hero), used at its own size.
   hero: {
-    src: `${dir}/pilates-instructor-cueing-reformer-markham.webp`,
-    alt: "Pilates instructor giving a hands-on cue on the Reformer at Motion Vitality Pilates in Markham",
-    width: 1600, height: 1067,
+    src: "/assets/teaching/group-class-gary.webp",
+    alt: "Gary Fok giving a hands-on cue during a small group Reformer class at Motion Vitality Pilates in Markham",
+    width: 1800, height: 1113,
   },
   instructors: {
     src: `${dir}/mvp-instructors-markham-studio.webp`,
@@ -399,7 +400,6 @@ export const pilatesAfterInjury: BlogPost = {
   readingMinutes: 6,
   // No photo at the top of the post; this one is only for cards and link previews.
   hero: photo.hero,
-  hideHero: true,
   socialImage: `${dir}/social.jpg`,
   faqs,
   Body,

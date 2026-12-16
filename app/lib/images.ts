@@ -216,11 +216,11 @@ export const photos = {
   },
   florenceTeamHeadshot: {
     src: `${A}/team/florence-headshot.webp`,
-    alt: "Portrait of Florence, Pilates instructor at Motion Vitality Pilates.",
+    alt: "Portrait of Florence, GYROTONIC® instructor at Motion Vitality Pilates.",
   },
   florenceTeamAction: {
     src: `${A}/team/florence-in-action.webp`,
-    alt: "Florence demonstrating a Pilates movement at Motion Vitality Pilates.",
+    alt: "Florence demonstrating a seated, side-arching movement at Motion Vitality Pilates.",
   },
   garyHeadshot: {
     src: `${A}/team/gary-portrait.webp`,
@@ -232,7 +232,7 @@ export const photos = {
   },
   florenceHeadshot: {
     src: `${A}/team/florence-portrait.webp`,
-    alt: "Portrait of Florence, Pilates instructor at Motion Vitality Pilates.",
+    alt: "Portrait of Florence, GYROTONIC® instructor at Motion Vitality Pilates.",
   },
 
   // --- Movement / Polestar mood ---

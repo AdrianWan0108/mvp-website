@@ -35,7 +35,7 @@ const team: Member[] = [
   {
     // PLACEHOLDER bio — replace with Florence's real copy when the client supplies it.
     name: "Florence",
-    role: "Pilates Instructor",
+    role: "GYROTONIC® Instructor",
     photo: photos.florenceHeadshot,
     detail:
       "Florence focuses on graceful, controlled movement that builds confidence and lasting mobility. Her classes balance genuine challenge with real care for how every body feels, session to session.",

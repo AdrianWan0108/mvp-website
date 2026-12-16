@@ -34,7 +34,7 @@ export function PolestarHighlight() {
           </ul>
           <div className="mt-9 flex flex-wrap gap-4">
             <CtaButton href="/education/polestar-comprehensive-training" size="lg">
-              Teacher Training 2026
+              Polestar Teacher Training
             </CtaButton>
           </div>
         </div>
